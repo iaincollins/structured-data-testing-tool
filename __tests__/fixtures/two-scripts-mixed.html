@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Two JSON-LD Scripts: Invalid then Valid</title>
+
+  <!-- First: Invalid JSON -->
+  <script type="application/ld+json">invalid</script>
+
+  <!-- Second: Valid JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "http://schema.org",
+    "@type": "Article",
+    "headline": "This Article Should Be Found",
+    "author": "Jane Doe",
+    "datePublished": "2023-06-15"
+  }
+  </script>
+</head>
+<body>
+  <h1>Test Page</h1>
+  <p>First script has invalid JSON, second script has valid JSON-LD</p>
+</body>
+</html>
