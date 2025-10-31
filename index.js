@@ -1,18 +1,18 @@
-const WAE = require('web-auto-extractor').default
-const fetch = require('node-fetch')
-const validator = require('validator')
-const isStream = require('is-stream')
-const getStream = require('get-stream')
+import WAE from 'web-auto-extractor'
+import fetch from 'node-fetch'
+import validator from 'validator'
+import { isReadableStream } from 'is-stream'
+import getStream from 'get-stream'
 
-const { runTest } = require('./lib/tests')
-const { schemas: validSchemas, getSchema } = require('./lib/schemas')
-const { getTestsFromPreset } = require('./lib/helpers/presets')
-const {
+import { runTest } from './lib/tests.js'
+import { schemas as validSchemas, getSchema } from './lib/schemas.js'
+import { getTestsFromPreset } from './lib/helpers/presets.js'
+import {
   isSchemaOrgSchema,
   getSchemaTypeAndName,
   addTestsForSchemaOrgSchema,
   findSchemasInStructuredData
-} = require('./lib/helpers/schemas')
+} from './lib/helpers/schemas.js'
 
 const _structuredDataTest = async (structuredData, options) => {
   try {
@@ -446,7 +446,7 @@ const structuredDataTestHtml = async (html, options) => {
   // Check for JSON-LD parsing errors before parsing
   const jsonLdErrors = __detectJsonLdErrors(html)
 
-  let structuredData = WAE().parse(html)
+  let structuredData = WAE.default().parse(html)
   structuredData = __transformStructuredData(structuredData)
 
   // Add JSON-LD parsing errors to the structured data
@@ -481,7 +481,7 @@ const structuredDataTest = async (input, options) => {
     // Convert buffer to string
     const html = input.toString('utf8')
     return structuredDataTestString(html, options)
-  } else if (isStream.readable(input)) {
+  } else if (isReadableStream(input)) {
     // If is a readable stream…
     // Convert readable stream to string
     const html = await getStream(input)
@@ -515,7 +515,7 @@ const __transformStructuredData = (structuredData) => {
   return result
 }
 
-module.exports = {
+export {
   _structuredDataTest,
   structuredDataTest,
   structuredDataTestUrl,

@@ -15,6 +15,8 @@ const Facebook = {
   ],
 }
 
-module.exports = {
+export {
   Facebook
 }
+
+export default { Facebook }

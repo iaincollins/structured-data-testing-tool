@@ -1,5 +1,5 @@
-const fs = require('fs')
-const { structuredDataTest } = require('../index')
+import fs from 'fs'
+import { structuredDataTest } from '../index.js'
 
 describe('Malformed JSON-LD', () => {
   test('should report parsing error when JSON-LD is malformed', async () => {

@@ -48,8 +48,10 @@ const Article = {
   description: 'An article, such as a news article or piece of investigative report. Newspapers and magazines have articles of many different types and this is intended to cover them all.'
 }
 
-module.exports = {
+export {
   _articlePrototype,
   _simpleArticlePrototype,
   Article
 }
+
+export default { _articlePrototype, _simpleArticlePrototype, Article }

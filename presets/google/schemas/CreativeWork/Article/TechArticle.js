@@ -1,4 +1,4 @@
-const { _simpleArticlePrototype } = require('../Article')
+import { _simpleArticlePrototype } from '../Article.js'
 
 const TechArticle = {
   ..._simpleArticlePrototype('TechArticle'),
@@ -10,7 +10,12 @@ const APIReference = {
   description: 'Reference documentation for application programming interfaces (APIs).'
 }
 
-module.exports = {
+export {
+  TechArticle,
+  APIReference
+}
+
+export default {
   TechArticle,
   APIReference
 }

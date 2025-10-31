@@ -23,6 +23,8 @@ const BlogPosting = {
   ]
 }
 
-module.exports = {
+export {
   BlogPosting
 }
+
+export default { BlogPosting }

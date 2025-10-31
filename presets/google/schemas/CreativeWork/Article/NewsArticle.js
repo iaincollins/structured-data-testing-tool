@@ -1,4 +1,4 @@
-const { _articlePrototype } = require('../Article')
+import { _articlePrototype } from '../Article.js'
 
 const NewsArticle = {
   ..._articlePrototype('NewsArticle'),
@@ -35,7 +35,17 @@ const ReviewNewsArticle = {
   description: "A NewsArticle and CriticReview providing a professional critic's assessment of a service, product, performance, or artistic or literary work."
 }
 
-module.exports = {
+export {
+  NewsArticle,
+  AnalysisNewsArticle,
+  AskPublicNewsArticle,
+  BackgroundNewsArticle,
+  OpinionNewsArticle,
+  ReportageNewsArticle,
+  ReviewNewsArticle
+}
+
+export default {
   NewsArticle,
   AnalysisNewsArticle,
   AskPublicNewsArticle,

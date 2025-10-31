@@ -1,11 +1,11 @@
-const fs = require('fs')
-const fetch = require('node-fetch')
+import fs from 'fs'
+import { createTestServer } from './support/test-server.js'
 
-const {
+import {
   structuredDataTest,
   structuredDataTestUrl
-} = require('../index')
-const presets = require('../presets')
+} from '../index.js'
+import presets from '../presets.js'
 
 const testFile = '__tests__/fixtures/example.html'
 const html = fs.readFileSync(testFile)
@@ -13,9 +13,10 @@ const html = fs.readFileSync(testFile)
 let structuredDataTestResult = null
 
 describe('Parsing and options', () => {
+  let testServer
+
   beforeAll(async () => {
-    fetch.resetMocks()
-    fetch.mockResponse(html)
+    testServer = await createTestServer(html)
 
     // @TODO This test uses a single fixture for multiple tests (split fixtures and tests off)
     await structuredDataTest(html, { presets: [ presets.Google, presets.Twitter ]})
@@ -23,17 +24,19 @@ describe('Parsing and options', () => {
     .catch(err => { structuredDataTestResult = err.res })
   })
 
-  afterAll(() => {
-    fetch.resetMocks()
+  afterAll(async () => {
+    if (testServer) {
+      await testServer.close()
+    }
   })
 
   test('should validate all structured data schemas found as well as any presets specified and handle errors correctly', async () => {
     // Should validate schemas found, but also find errors as Facebook schema should not
     // be present in the example, but is passed as a preset so the test should fail.
-    const result = await structuredDataTest(html, { presets: Object.keys(presets).map(preset => presets[preset]) })
+    const result = await structuredDataTest(html, { presets: Object.keys(presets).filter(k => k !== 'default').map(preset => presets[preset]) })
     .then(response => response)
     .catch(err => err.res)
-    
+
     expect(result.schemas.length).toEqual(4)
     expect(result.schemas.includes('Facebook')).toBeFalsy()
     expect(result.passed.length).toBeGreaterThan(4)
@@ -54,7 +57,7 @@ describe('Parsing and options', () => {
       ]
     }
     try {
-      const result = await structuredDataTestUrl("https://example.com", options)
+      const result = await structuredDataTestUrl(testServer.url, options)
       expect(result.passed.length).toBeGreaterThan(8)
       expect(result.failed.length).toEqual(0)
     } catch (e) {
@@ -78,7 +81,7 @@ describe('Parsing and options', () => {
       auto: false
     }
     try {
-      const result = await structuredDataTestUrl("https://example.com", options)
+      const result = await structuredDataTestUrl(testServer.url, options)
       expect(result.passed.length).toEqual(8)
       expect(result.warnings.length).toEqual(0)
       expect(result.failed.length).toEqual(0)
@@ -106,7 +109,7 @@ describe('Parsing and options', () => {
       presets: [ presets.Twitter ]
     }
     try {
-      const result = await structuredDataTestUrl("https://example.com", options)
+      const result = await structuredDataTestUrl(testServer.url, options)
       expect(result.passed.length).toBeGreaterThan(10)
       expect(result.failed.length).toEqual(0)
     } catch (e) {

@@ -1,4 +1,4 @@
-const { _simpleArticlePrototype } = require('../Article')
+import { _simpleArticlePrototype } from '../Article.js'
 
 const ScholarlyArticle = {
   ..._simpleArticlePrototype('ScholarlyArticle'),
@@ -10,7 +10,12 @@ const MedicalScholarlyArticle = {
   description: 'A scholarly article in the medical domain.'
 }
 
-module.exports = {
+export {
+  ScholarlyArticle,
+  MedicalScholarlyArticle
+}
+
+export default {
   ScholarlyArticle,
   MedicalScholarlyArticle
 }
