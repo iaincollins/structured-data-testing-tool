@@ -1,46 +1,56 @@
-const WebPage = require('./google/schemas/CreativeWork/WebPage')
-const ClaimReview = require('./google/schemas/ClaimReview')
-const Organization = require('./google/schemas/Organization')
+import { WebPage } from './google/schemas/CreativeWork/WebPage.js'
+import { ClaimReview } from './google/schemas/ClaimReview.js'
+import { Organization } from './google/schemas/Organization.js'
 
 // Article schemas
-const Article = require('./google/schemas/CreativeWork/Article')
-const NewsArticle = require('./google/schemas/CreativeWork/Article/NewsArticle')
-const AdvertiserContentArticle = require('./google/schemas/CreativeWork/Article/AdvertiserContentArticle')
-const Report = require('./google/schemas/CreativeWork/Article/Report')
-const TechArticle = require('./google/schemas/CreativeWork/Article/TechArticle')
-const SatiricalArticle = require('./google/schemas/CreativeWork/Article/SatiricalArticle')
-const ScholarlyArticle = require('./google/schemas/CreativeWork/Article/ScholarlyArticle')
+import { Article } from './google/schemas/CreativeWork/Article.js'
+import { NewsArticle, AnalysisNewsArticle, AskPublicNewsArticle, BackgroundNewsArticle, OpinionNewsArticle, ReportageNewsArticle, ReviewNewsArticle } from './google/schemas/CreativeWork/Article/NewsArticle.js'
+import { AdvertiserContentArticle } from './google/schemas/CreativeWork/Article/AdvertiserContentArticle.js'
+import { Report } from './google/schemas/CreativeWork/Article/Report.js'
+import { TechArticle, APIReference } from './google/schemas/CreativeWork/Article/TechArticle.js'
+import { SatiricalArticle } from './google/schemas/CreativeWork/Article/SatiricalArticle.js'
+import { ScholarlyArticle, MedicalScholarlyArticle } from './google/schemas/CreativeWork/Article/ScholarlyArticle.js'
 
 // SocialMediaPosting schemas
-const SocialMediaPosting = require('./google/schemas/CreativeWork/SocialMediaPosting/SocialMediaPosting')
-const BlogPosting = require('./google/schemas/CreativeWork/SocialMediaPosting/BlogPosting')
-const LiveBlogPosting = require('./google/schemas/CreativeWork/SocialMediaPosting/BlogPosting/LiveBlogPosting')
-const DiscussionForumPosting = require('./google/schemas/CreativeWork/SocialMediaPosting/DiscussionForumPosting')
+import { SocialMediaPosting } from './google/schemas/CreativeWork/SocialMediaPosting/SocialMediaPosting.js'
+import { BlogPosting } from './google/schemas/CreativeWork/SocialMediaPosting/BlogPosting.js'
+import { LiveBlogPosting } from './google/schemas/CreativeWork/SocialMediaPosting/BlogPosting/LiveBlogPosting.js'
+import { DiscussionForumPosting } from './google/schemas/CreativeWork/SocialMediaPosting/DiscussionForumPosting.js'
 
 const Google = {
   name: 'Google',
   description: 'Check for common markup used by Google',
   url: 'https://developers.google.com/search/docs/guides/intro-structured-data',
   presets: [
-    ...Object.keys(WebPage).map(schema => WebPage[schema]),
-    ...Object.keys(ClaimReview).map(schema => ClaimReview[schema]),
-    ...Object.keys(Organization).map(schema => Organization[schema]),    
+    WebPage,
+    ClaimReview,
+    Organization,
     // Article schemas
-    ...Object.keys(Article).map(schema => Article[schema]),
-    ...Object.keys(NewsArticle).map(schema => NewsArticle[schema]),
-    ...Object.keys(AdvertiserContentArticle).map(schema => AdvertiserContentArticle[schema]),
-    ...Object.keys(Report).map(schema => Report[schema]),
-    ...Object.keys(TechArticle).map(schema => TechArticle[schema]),
-    ...Object.keys(SatiricalArticle).map(schema => SatiricalArticle[schema]),
-    ...Object.keys(ScholarlyArticle).map(schema => ScholarlyArticle[schema]),
+    Article,
+    NewsArticle,
+    AnalysisNewsArticle,
+    AskPublicNewsArticle,
+    BackgroundNewsArticle,
+    OpinionNewsArticle,
+    ReportageNewsArticle,
+    ReviewNewsArticle,
+    AdvertiserContentArticle,
+    Report,
+    TechArticle,
+    APIReference,
+    SatiricalArticle,
+    ScholarlyArticle,
+    MedicalScholarlyArticle,
     // SocialMediaPosting schemas
-    ...Object.keys(SocialMediaPosting).map(schema => SocialMediaPosting[schema]),
-    ...Object.keys(BlogPosting).map(schema => BlogPosting[schema]),
-    ...Object.keys(LiveBlogPosting).map(schema => LiveBlogPosting[schema]),
-    ...Object.keys(DiscussionForumPosting).map(schema => DiscussionForumPosting[schema])
+    SocialMediaPosting,
+    BlogPosting,
+    LiveBlogPosting,
+    DiscussionForumPosting
   ]
 }
 
-module.exports = {
+export {
   Google
 }
+
+export default { Google }

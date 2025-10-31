@@ -21,6 +21,8 @@ const Organization = {
   ]
 }
 
-module.exports = {
+export {
   Organization
 }
+
+export default { Organization }

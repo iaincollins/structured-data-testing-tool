@@ -1,4 +1,4 @@
-const { getSchema } = require('../../lib/schemas')
+import { getSchema } from '../../lib/schemas.js'
 
 describe.only('Schema library', () => {
   test('should return schema from getSchema() if schema exists', async () => {

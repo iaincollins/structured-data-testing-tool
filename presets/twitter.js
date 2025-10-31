@@ -14,6 +14,8 @@ const Twitter = {
   ],
 }
 
-module.exports = {
+export {
   Twitter
 }
+
+export default { Twitter }

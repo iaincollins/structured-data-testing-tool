@@ -1,4 +1,4 @@
-const cli = require('../../lib/cli')
+import * as cli from '../../lib/cli.js'
 
 describe('CLI library', () => {
   test('should export info() function', () => {

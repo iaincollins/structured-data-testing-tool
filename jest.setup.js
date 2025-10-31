@@ -1,2 +1,2 @@
-const fetch = require('jest-fetch-mock')
-jest.setMock('node-fetch', fetch)
+// Setup file for Jest tests
+// Using manual fetch mocking via jest.spyOn in individual test files

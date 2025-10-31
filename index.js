@@ -1,18 +1,18 @@
-const WAE = require('web-auto-extractor').default
-const fetch = require('node-fetch')
-const validator = require('validator')
-const isStream = require('is-stream')
-const getStream = require('get-stream')
+import WAE from 'web-auto-extractor'
+import fetch from 'node-fetch'
+import validator from 'validator'
+import { isReadableStream } from 'is-stream'
+import getStream from 'get-stream'
 
-const { runTest } = require('./lib/tests')
-const { schemas: validSchemas, getSchema } = require('./lib/schemas')
-const { getTestsFromPreset } = require('./lib/helpers/presets')
-const {
+import { runTest } from './lib/tests.js'
+import { schemas as validSchemas, getSchema } from './lib/schemas.js'
+import { getTestsFromPreset } from './lib/helpers/presets.js'
+import {
   isSchemaOrgSchema,
   getSchemaTypeAndName,
   addTestsForSchemaOrgSchema,
   findSchemasInStructuredData
-} = require('./lib/helpers/schemas')
+} from './lib/helpers/schemas.js'
 
 const _structuredDataTest = async (structuredData, options) => {
   try {
@@ -33,6 +33,26 @@ const _structuredDataTest = async (structuredData, options) => {
     let testsWarning = [] // Only tests that generated warnings (technically non critical failures)
     let testsOptional = [] // Optional tests (regardless if passed or failed; they do not count towards either)
     let testsSkipped = [] // Only that were skipped
+
+    // Check for JSON-LD parsing errors and add them as failed tests
+    if (structuredData.jsonLdErrors && structuredData.jsonLdErrors.length > 0) {
+      structuredData.jsonLdErrors.forEach((error, i) => {
+        const errorTest = {
+          test: `JSON-LD script tag #${error.index}`,
+          type: 'jsonld',
+          group: 'JSON-LD Parsing Errors',
+          description: `JSON-LD parsing failed: ${error.error}`,
+          error: error.error,
+          passed: false,
+          expect: true,
+          autoDetected: true
+        }
+        // Only add to tests array; will be added to testsFailed later in the test loop
+        tests.push(errorTest)
+        if (!testGroups.includes('JSON-LD Parsing Errors'))
+          testGroups.push('JSON-LD Parsing Errors')
+      })
+    }
 
     // Combine schemas found with any schemas specified.
     let arrayOfSchemas = []
@@ -391,9 +411,49 @@ const structuredDataTestString = async (input, options) => {
   return structuredDataTestHtml(html, options)
 }
 
+// Helper function to detect JSON-LD parsing errors
+const __detectJsonLdErrors = (html) => {
+  const errors = []
+
+  // Use a simple regex to find JSON-LD script tags
+  const jsonLdRegex = /<script[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi
+  let match
+  let index = 0
+
+  while ((match = jsonLdRegex.exec(html)) !== null) {
+    const jsonContent = match[1].trim()
+    index++
+
+    if (jsonContent) {
+      try {
+        JSON.parse(jsonContent)
+        // Successfully parsed, no error
+      } catch (e) {
+        // JSON parsing failed - record the error
+        errors.push({
+          index,
+          error: e.message,
+          content: jsonContent.substring(0, 100) + (jsonContent.length > 100 ? '...' : '')
+        })
+      }
+    }
+  }
+
+  return errors
+}
+
 const structuredDataTestHtml = async (html, options) => {
-  let structuredData = WAE().parse(html)
+  // Check for JSON-LD parsing errors before parsing
+  const jsonLdErrors = __detectJsonLdErrors(html)
+
+  let structuredData = WAE.default().parse(html)
   structuredData = __transformStructuredData(structuredData)
+
+  // Add JSON-LD parsing errors to the structured data
+  if (jsonLdErrors.length > 0) {
+    structuredData.jsonLdErrors = jsonLdErrors
+  }
+
   return _structuredDataTest(structuredData, { html, ...options })
 }
 
@@ -421,7 +481,7 @@ const structuredDataTest = async (input, options) => {
     // Convert buffer to string
     const html = input.toString('utf8')
     return structuredDataTestString(html, options)
-  } else if (isStream.readable(input)) {
+  } else if (isReadableStream(input)) {
     // If is a readable stream…
     // Convert readable stream to string
     const html = await getStream(input)
@@ -455,7 +515,7 @@ const __transformStructuredData = (structuredData) => {
   return result
 }
 
-module.exports = {
+export {
   _structuredDataTest,
   structuredDataTest,
   structuredDataTestUrl,

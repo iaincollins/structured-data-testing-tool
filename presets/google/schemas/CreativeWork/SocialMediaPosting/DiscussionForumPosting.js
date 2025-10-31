@@ -1,10 +1,12 @@
-const { _simpleArticlePrototype } = require('../Article')
+import { _simpleArticlePrototype } from '../Article.js'
 
 const DiscussionForumPosting = {
   ..._simpleArticlePrototype('DiscussionForumPosting'),
   description: 'A posting to a discussion forum.'
 }
 
-module.exports = {
+export {
   DiscussionForumPosting
 }
+
+export default { DiscussionForumPosting }

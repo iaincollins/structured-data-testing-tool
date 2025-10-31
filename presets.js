@@ -1,9 +1,9 @@
-const Google = require('./presets/google')
-const Twitter = require('./presets/twitter')
-const Facebook = require('./presets/facebook')
-const Social = require('./presets/social')
+import * as Google from './presets/google.js'
+import * as Twitter from './presets/twitter.js'
+import * as Facebook from './presets/facebook.js'
+import * as Social from './presets/social.js'
 
-module.exports = {
+export default {
   ...Google,
   ...Twitter,
   ...Facebook,

@@ -1,16 +1,18 @@
-const Facebook = require('./facebook')
-const Twitter = require('./twitter')
+import { Facebook } from './facebook.js'
+import { Twitter } from './twitter.js'
 
 // This is a simple preset, that shows how to combine two separate presets
 const SocialMedia = {
   name: 'SocialMedia',
   description: 'Suggested markup for integration with social media sites',
   presets: [
-    ...Object.keys(Facebook).map(schema => Facebook[schema]),
-    ...Object.keys(Twitter).map(schema => Twitter[schema])
+    Facebook,
+    Twitter
   ]
 }
 
-module.exports = {
+export {
   SocialMedia
 }
+
+export default { SocialMedia }

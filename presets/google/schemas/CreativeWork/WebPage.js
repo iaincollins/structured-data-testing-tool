@@ -25,6 +25,8 @@ const WebPage = {
   ]
 }
 
-module.exports = {
+export {
   WebPage
 }
+
+export default { WebPage }

@@ -15,6 +15,8 @@ const LiveBlogPosting = {
   ],
 }
 
-module.exports = {
+export {
   LiveBlogPosting
 }
+
+export default { LiveBlogPosting }

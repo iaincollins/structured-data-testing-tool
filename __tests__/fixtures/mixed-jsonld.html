@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Test Page with Mixed Valid/Invalid JSON-LD</title>
+
+  <!-- First: Invalid JSON-LD -->
+  <script type="application/ld+json">invalid</script>
+
+  <!-- Second: Valid JSON-LD Article -->
+  <script type="application/ld+json">
+  {
+    "@context": "http://schema.org",
+    "@type": "Article",
+    "headline": "Valid Article from Second Script Tag",
+    "author": "Jane Doe",
+    "datePublished": "2023-06-15"
+  }
+  </script>
+
+  <!-- Third: Another invalid JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "http://schema.org",
+    "@type": "Organization"
+    "name": "Missing comma"
+  }
+  </script>
+
+  <!-- Fourth: Valid JSON-LD Organization -->
+  <script type="application/ld+json">
+  {
+    "@context": "http://schema.org",
+    "@type": "Organization",
+    "name": "Valid Organization",
+    "url": "https://example.com"
+  }
+  </script>
+</head>
+<body>
+  <h1>Test Page</h1>
+  <p>This page has 2 invalid and 2 valid JSON-LD blocks</p>
+</body>
+</html>

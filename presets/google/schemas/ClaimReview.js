@@ -21,6 +21,8 @@ const ClaimReview = {
   ],
 }
 
-module.exports = {
+export {
   ClaimReview
 }
+
+export default { ClaimReview }
