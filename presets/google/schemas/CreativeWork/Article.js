@@ -14,6 +14,7 @@ const _articlePrototype = (schema) => {
       { test: `${schema}[*].datePublished` },
       { test: `${schema}[*].headline` },
       { test: `${schema}[*].image` },
+      { test: `${schema}[*].image.url` },
       { test: `${schema}[*].publisher."@type"` },
       { test: `${schema}[*].publisher.name` },
       { test: `${schema}[*].publisher.logo` },

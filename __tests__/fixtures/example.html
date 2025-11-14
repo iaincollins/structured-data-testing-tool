@@ -19,7 +19,9 @@
       <p>
         Published On: <span itemprop="datePublished">2019-01-01</span>
       <p>
-      <img itemprop="image" src="http://example.com/path-to-article-image.jpg" alt="Image description"/>
+      <div itemprop="image" itemscope itemtype="http://schema.org/ImageObject">
+        <meta itemprop="url" content="http://example.com/path-to-article-image.jpg"/>
+      </div>
       <p>
         Article text…
       </p>
@@ -41,7 +43,9 @@
       <p>
         Published On: <span itemprop="datePublished">2019-02-01</span>
       <p>
-      <img itemprop="image" src="http://example.com/path-to-article-2-image.jpg" alt="Image description"/>
+      <div itemprop="image" itemscope itemtype="http://schema.org/ImageObject">
+        <meta itemprop="url" content="http://example.com/path-to-article-2-image.jpg"/>
+      </div>
       <p>
         Article text…
       </p>
@@ -74,7 +78,9 @@
       <p>
         Published On: <span property="datePublished">2019-01-01</span>
       <p>
-      <img property="image" src="http://example.com/path-to-article-image.jpg" alt="Image description"/>
+      <div property="image" vocab="http://schema.org/" typeof="ImageObject">
+        <meta property="url" content="http://example.com/path-to-article-image.jpg"/>
+      </div>
       <p>
         Article text…
       </p>
@@ -98,7 +104,10 @@
         "headline": "Example Headline in JSON-LD",
         "author": "C Smith",
         "url": "http://example.com/path-to-article",
-        "image": "http://example.com/path-to-article-image.jpg",
+        "image": {
+          "@type": "ImageObject",
+          "url": "http://example.com/path-to-article-image.jpg"
+        },
         "datePublished": "2019-01-01",
         "publisher": {
           "@type": "Organization",
